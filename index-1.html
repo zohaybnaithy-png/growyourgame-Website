@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grow Your Game | Free Youth Baseball Clinic</title>
+    <style>
+        :root {
+            --primary-color: #0d4d29; /* Deep Green */
+            --secondary-color: #1a237e; /* Navy */
+            --accent-color: #c62828; /* Red */
+            --text-color: #333;
+            --light-bg: #f5f5f5;
+            --white: #fff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+        }
+
+        /* --- Global Styles --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #1a237e; /* Navy hover */
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            opacity: 0.8;
+            transform: translateY(-2px);
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        section {
+            display: none; /* Hide sections by default */
+            padding: 4rem 0;
+        }
+
+        section.active {
+            display: block; /* Show active section */
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-left: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- Home Page --- */
+        #home-section {
+            padding-top: 6rem; /* Adjust for fixed header */
+        }
+
+        .hero {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease;
+        }
+
+        .announcement-banner {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(198, 40, 40, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(198, 40, 40, 0);
+            }
+        }
+
+        /* Value Prop Cards */
+        .value-props {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* --- Lessons Page --- */
+        #lessons-section {
+            background-color: var(--light-bg);
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .lessons-header-box {
+          text-align: center;
+          background-color: var(--primary-color);
+          color: white;
+          padding: 2rem;
+          margin-bottom: 3rem;
+          border-radius: 10px;
+        }
+        .lessons-header-box h2{
+          margin-bottom: 0.5rem;
+        }
+
+        /* --- About Page --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .coach-profiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .coach-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: left;
+            position: relative;
+        }
+
+        .coach-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* --- Contact Page --- */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+        }
+
+        .contact-info strong {
+            color: var(--primary-color);
+        }
+
+        .address-block {
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+
+        .map-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #333;
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        /* --- Responsive Styles --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero h2 { font-size: 1.2rem; }
+            .hero-cta { flex-direction: column; gap: 1rem; align-items: center;}
+            
+            .nav-links { display: none; /* Add a burger menu for real project */ }
+            
+            .value-props, .info-cards, .about-grid, .coach-profiles, .contact-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="container">
+                <div class="logo">Grow Your Game <span>(Est. 2024)</span></div>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#lessons">Lessons</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact & Location</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home-section" class="active">
+        <div class="hero">
+            <div class="container">
+                <h1>Grow Your Game</h1>
+                <h2>Free Baseball Coaching For All</h2>
+                <div class="announcement-banner" onclick="navigateTo('#lessons')">
+                    2025 Schedule Out NOW! (See Lessons Tab)
+                </div>
+                <div class="hero-cta">
+                    <a href="https://square.link/u/pcxPWhjX?src=sheet" target="_blank" class="btn btn-accent">Donate Here</a>
+                    <a href="https://forms.gle/kBansuDN7eUtBWrb8" target="_blank" class="btn btn-primary">2025 Sign Up Form</a>
+                    <a href="https://chat.whatsapp.com/JWLIQBJa6Jk9kgYeOlp5bn" target="_blank" class="btn btn-primary">Join our WhatsApp</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="value-props">
+                <div class="card">
+                    <div class="card-icon">⚾</div>
+                    <h3>Play</h3>
+                    <p>At Grow Your Game, we're passionate about spreading the joy of baseball by playing and having fun. We hope to share our favorite pastime with you, making it a source of outdoor enjoyment with friends. Our mission is to give every child, no matter their age or experience level, the opportunity to play baseball.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧠</div>
+                    <h3>Learn</h3>
+                    <p>Our goal for the program is for everyone to learn something new. Baseball has so much to offer, and the earlier you start, the easier and more enjoyable the game becomes. This experience is a learning journey for both players and coaches. As coaches, we're mastering the art of teaching and coaching. We aim for you to learn the essential basics and fundamentals of baseball.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🌱</div>
+                    <h3>Grow</h3>
+                    <p>Our program has three key goals for growth: the player, the community, and the game. First, we aim to develop not just the player's skills, but also their character, fostering teamwork and a positive attitude. Next, we strive to strengthen the community by helping players form new friendships and bringing people together through baseball. Finally, our mission is to expand the game itself. By sharing our passion for baseball, we hope to inspire a new generation to love the game as we do.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lessons-section">
+        <div class="container">
+          <div class="lessons-header-box">
+            <h2>What We Do</h2>
+            <p>We instruct free lessons in groups for kids 13 and under. We teach several different types of lessons, including: Catching, Pitching, Hitting, and Fielding. There is no skill requirement, and anyone who wants to learn the game is free to join!</p>
+          </div>
+
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3>How to Get Started</h3>
+                    <p>If you are interested in signing up, you can email us at growyourgamebsbl@gmail.com or sign up using the form linked below. If you are not sure when the sessions are, you can find them in the schedule below.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Age Groups</h3>
+                    <p>Lessons are conducted in two age groups. The first is for kids ages 9 and under. The older age group is for players ages 10–13.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Focuses Based on Age</h3>
+                    <p>For the younger age groups, we will focus on the basics of the game while making sure to incorporate as much fun into the drills and scrimmages as possible. In the older age groups, we will teach more advanced fundamentals as well as the mental part of the game.</p>
+                </div>
+            </div>
+
+            <div class="text-center" style="text-align: center; margin-top: 3rem;">
+                <h3>2025 Grow Your Game Schedule OUT NOW!!</h3>
+                <div class="lessons-cta" style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem;">
+                    <a href="https://forms.gle/kBansuDN7eUtBWrb8" target="_blank" class="btn btn-primary">2025 Sign Up Form</a>
+                    <a href="https://docs.google.com/spreadsheets/d/1lDqWdVM5yPsHuPBqtWcVjTamJ7U13kviVHV4VOAyVnw/edit?usp=sharing" target="_blank" class="btn btn-accent">Full Schedule Sheet</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div>
+                    <h2>Our Mission</h2>
+                    <p>Two high schoolers trying to give back to the community through the game that they love. For us, our mission is to see others become passionate about baseball as we did when we first came upon the game. A great way to support is to donate using the button on the home page. All donations go to Warm Springs Little League.</p>
+                </div>
+                <div>
+                    <h2>Our Experience</h2>
+                    <p>Hi, we're Sachin and Zohayb, the founders of Grow Your Game. We've dedicated over a decade each to playing baseball, a sport that means the world to us. From Little League to travel ball, we've gained a wealth of experience and lessons that we're eager to pass on to you. Join us and share in the game we love!</p>
+                </div>
+            </div>
+
+            <div class="coach-profiles">
+                <div class="coach-card">
+                    <h3>Sachin</h3>
+                    <p>Sachin has always loved sports from a young age. He first started little league when he was just 3 years old. Even though he loved baseball, he has always wanted to be a well-rounded kid. He played baseball, soccer, and tennis. From a young age he has always loved teaching people the sport of baseball including his dad and peers. Now that he has the opportunity, he would love to teach the game to you.</p>
+                </div>
+                <div class="coach-card">
+                    <h3>Zohayb</h3>
+                    <p>Zohayb has been playing baseball since he was 3 years old, and it has been his passion for as long as he can remember. Through his decade of experience in Little League, Zohayb has learned a lot from his coaches and peers about the game of baseball and how to make it fun for everybody. As a Life Scout in his local Boy Scout troop, Zohayb has grown as a leader and is ready to help the community as a leader and teacher.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact-section">
+        <div class="container">
+            <h2>Contact & Location</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <p><strong>Email:</strong><br>growyourgamebsbl@gmail.com</p>
+                    <p><strong>WhatsApp Group:</strong><br><a href="https://chat.whatsapp.com/JWLIQBJa6Jk9kgYeOlp5bn" target="_blank">Join Group Chat</a></p>
+                    <div class="address-block">
+                        <strong>Grow Your Game — Est. 2024</strong><br>
+                        47370 Warm Springs Blvd<br>
+                        Fremont, CA 94539<br>
+                        United States
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m13!1d3161.737151190448!2d-121.94420822396324!3d37.5256515720499!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fc0f8a2f3a555%3A0x6a0a7e6b05e55b1c!2s47370%20Warm%20Springs%20Blvd%2C%20Fremont%2C%20CA%2094539%2C%20USA!5e0!3m2!1sen!2s!4v1709664563811!5m2!1sen!2s" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Grow Your Game © 2025 — Free Baseball for All</p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#lessons">Lessons</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact & Location</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Navigation Logic ---
+        function navigateTo(hash) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show target section
+            if (hash === '' || hash === '#home') {
+                document.getElementById('home-section').classList.add('active');
+            } else if (hash === '#lessons') {
+                document.getElementById('lessons-section').classList.add('active');
+            } else if (hash === '#about') {
+                document.getElementById('about-section').classList.add('active');
+            } else if (hash === '#contact') {
+                document.getElementById('contact-section').classList.add('active');
+            }
+            
+            // Scroll to top of section
+            window.scrollTo(0, 0);
+        }
+
+        // --- Event Listeners ---
+        window.addEventListener('hashchange', () => {
+            navigateTo(window.location.hash);
+        });
+
+        // Handle initial page load with hash
+        window.addEventListener('load', () => {
+            navigateTo(window.location.hash);
+        });
+    </script>
+</body>
+</html>
